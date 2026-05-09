@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Persona Favorita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-dark: #ff4d6d;
+            --pink-medium: #ff758f;
+            --pink-light: #fff0f3;
+            --wine: #590d22;
+        }
+
+        body {
+            background-color: var(--pink-light);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* Lluvia de corazones */
+        .heart-bg {
+            position: fixed;
+            top: -10%;
+            color: var(--pink-dark);
+            font-size: 20px;
+            user-select: none;
+            z-index: -1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Instrucciones */
+        #instruction {
+            color: var(--wine);
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* El Sobre */
+        .envelope-wrapper {
+            cursor: pointer;
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: var(--pink-dark);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-10px) rotate(2deg);
+        }
+
+        .envelope-wrapper::before {
+            content: "";
+            position: absolute;
+            top: -100px;
+            left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 100px solid var(--pink-dark);
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            color: white;
+            z-index: 2;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+        }
+
+        /* Carta */
+        #letter {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            max-width: 85%;
+            width: 500px;
+            border: 2px solid var(--pink-medium);
+            animation: slideUp 1.2s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(100px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--wine);
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .message {
+            color: #800f2f;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        /* Contador */
+        .timer-container {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--pink-light);
+            border-radius: 15px;
+        }
+
+        .timer-label {
+            font-weight: 600;
+            color: var(--wine);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .timer {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            background: var(--pink-dark);
+            padding: 10px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.4);
+        }
+
+    </style>
+</head>
+<body>
+
+    <h2 id="instruction">Tengo algo para ti... Haz clic en el sobre</h2>
+
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="openLetter()">
+        <div class="heart-icon">❤️</div>
+    </div>
+
+    <div id="letter">
+        <h1>PARA MI AMORCITOO</h1>
+        <p class="message">
+            "BUEEENOOO amorcito solo para recordarte que te amo muchoootee y eres la mejor personita del mundo, hize esta pagina solo para decirte lo hermoso que fue el dia de hoy, adore cada momento y aun mas xq tu estabas ahii, hoy fue divertidisimooo y muy hermoso, mojarnos con el agua jahdjasjd y ver como te quejabas daba mas RISA tambien sentarnos y darnos muuuchos besitos y hasta caminar fue muy entretenido debe ser xq estoy contigo, cada vez que volteo a verte me pongo muy feliz xq recuerdo que ya somos enamorados y que ya te tengo a mi lado, recuerdo que ahora si puedo estar junto a tiiii y eso es lo mejor xq es lo que siempre quise, me gusta molestarte y ahora siento que tengo mucha mas confianza contigo, puedo contarte o hacer cosas enfrente tuyo sin el miedo a ser criticado y eso te lo agradezco muuuucho, eres la mejor y te adoroo muchisisimoooo, siendote sincero hoy me senti muuyyy bienn los otros dias tambien pero hoy lo senti diferente.. es como si porfin sintiera la calma de estar junto a alguien, estar contigo me da una paz inexplicable me hace sentir sin preocupacion y sin miedos y eso me gusta, hoy fue un excelente diaa y anotalo hoy es 08/05/2026 un dia hermosooo sisisisis, lamentablemente tengo que esperar hasta el lunes para verte de nuevo...ashhhh xq no estas alado mio amorcito? xq no estamos hablando y riendonos de las cosas que pasan, que mal que no estes aquiii te odio muchoo, bueno amorcito solo recordarte que te amoo un millon de veces y no es por exagerar pero si lo hago, y tambien recordarte que me gustaaas y muchooo mocosa adorable...TE AMO MI VIDA y la verdad es que no se que haria sin ti, besitooos y tendras que esperar hasta el lunes para darte unos de verdad"
+        </p>
+        
+        <div class="timer-container">
+            <span class="timer-label">Llevamos amándonos:</span>
+            <div class="timer" id="timer">Calculando...</div>
+        </div>
+        
+        <p style="margin-top: 20px; font-size: 0.8rem; color: var(--pink-medium);">
+            21/04 a las 3:17 PM
+        </p>
+    </div>
+
+    <script>
+        // Configuración: 21 de Abril (mes 3) a las 15:17
+        const startDate = new Date(2026, 3, 21, 15, 17, 0); 
+
+        function openLetter() {
+            document.getElementById('envelopeWrapper').style.display = 'none';
+            document.getElementById('instruction').style.display = 'none';
+            document.getElementById('letter').style.display = 'block';
+            createHearts();
+        }
+
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                heart.style.opacity = Math.random();
+                document.body.appendChild(heart);
+                
+                setTimeout(() => { heart.remove(); }, 5000);
+            }, 300);
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('timer').innerHTML = 
+                `${days}d ${hours}h ${mins}m ${secs}s`;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
